@@ -141,7 +141,7 @@ python3 bas.py ui --port 8765
 
 В одном фильме собраны записи Gazebo, повторы траекторий и журналы испытаний пяти БПЛА и наземного пункта. В главах указаны даты опытов и архивных записей. В фильм вошли проверка рельефа и 100 секторов, полёт с автопилотом, измерения доставки, программные интерфейсы HitL и ручной ввод в тренажёре. Дальность физического модема в этих опытах не измерялась.
 
-[Скачать фильм с русской озвучкой и субтитрами](https://github.com/akkarpov/bas_v2/releases/download/experiment-film-20261202/UAVcosim-chronicle.mp4) · [Оглавление с таймкодами и источники](https://github.com/akkarpov/bas_v2/releases/tag/experiment-film-20261202)
+[Скачать фильм без звука с русскими субтитрами](https://github.com/akkarpov/bas_v2/releases/download/experiment-film-20261202/UAVcosim-chronicle.mp4) · [Оглавление с таймкодами и источники](https://github.com/akkarpov/bas_v2/releases/tag/experiment-film-20261202)
 
 ## Лицензия
 
