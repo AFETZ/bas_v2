@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Лаборатория синтетического шума</title>
+  <link rel="stylesheet" href="noise-lab.css">
+  <script defer src="noise-model.js"></script>
+  <script defer src="noise-lab.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <nav class="lab-links" aria-label="Разделы лаборатории">
+        <a href="#noise-direction-matrix">Матрица направленности</a>
+      </nav>
+      <h1>Лаборатория синтетического шума</h1>
+      <p>Офлайн-модель спектра учебного сигнала. Частоты заданы по оси от нуля, уровни — в относительных дБ.</p>
+    </div>
+  </header>
+  <main>
+    <form id="noise-config" novalidate>
+      <section class="panel" aria-labelledby="setup-title">
+        <div class="section-head">
+          <h2 id="setup-title">Частотная ось и фон</h2>
+          <label>Шаблон
+            <select id="noise-template">
+              <option value="demo">Две полосы</option><option value="custom">Своя кривая и перекрытие</option>
+              <option value="empty">Только фон</option><option value="" disabled>Ручная настройка</option>
+            </select>
+          </label>
+        </div>
+        <div class="controls">
+          <label>Верхняя граница, Гц<input type="number" id="noise-max" min="100" max="48000" step="1" required></label>
+          <label>Точек спектра<select id="noise-bins"><option>128</option><option>256</option><option>512</option><option>1024</option></select></label>
+          <label>Фон, дБ<input type="number" id="noise-floor" min="-120" max="0" step="any" placeholder="Выкл."></label>
+          <label>Усреднение<input type="number" id="noise-averages" min="1" max="32" step="1" required></label>
+          <label>Зерно<input type="number" id="noise-seed" min="0" max="4294967295" step="1" required></label>
+        </div>
+        <p class="hint">Пустое поле фона отключает его. Зерно воспроизводит ту же выборку. Усреднение сглаживает разброс.</p>
+      </section>
+      <section class="panel" aria-labelledby="bands-title">
+        <div class="section-head">
+          <h2 id="bands-title">Полосы шума</h2>
+          <button type="button" id="noise-add">Добавить полосу</button>
+        </div>
+        <div id="noise-bands"></div>
+        <p class="hint" id="noise-band-note">Уровни на перекрытиях суммируются по мощности.</p>
+      </section>
+      <section class="panel" id="noise-direction-matrix" aria-labelledby="matrix-title">
+        <div class="section-head">
+          <h2 id="matrix-title">Матрица направленности</h2>
+          <button type="button" id="noise-reset-weights">Сбросить веса</button>
+        </div>
+        <p class="hint matrix-note" id="matrix-note">Вес полосы, %. 100% сохраняет её уровень, 0% убирает полосу из выбранного условного направления. Фон одинаков для всех направлений.</p>
+        <div class="matrix-scroll" id="noise-matrix-scroll" tabindex="0" role="region" aria-label="Редактируемая таблица весов">
+          <table id="noise-matrix" aria-describedby="matrix-note">
+            <thead><tr id="noise-matrix-head"><th scope="col">Полоса</th></tr></thead>
+            <tbody id="noise-matrix-body"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="noise-empty-matrix" hidden>Добавьте полосу, чтобы заполнить строку матрицы.</p>
+      </section>
+      <div class="actions">
+        <button type="submit" class="primary" id="noise-run">Рассчитать спектр</button>
+        <button type="button" id="noise-save">Сохранить JSON</button>
+        <button type="button" id="noise-open">Загрузить JSON</button>
+        <button type="button" id="noise-csv">Скачать спектр CSV</button>
+        <input type="file" id="noise-file" accept=".json,application/json" hidden>
+      </div>
+      <p id="noise-status" role="status" aria-live="polite"></p>
+    </form>
+    <section class="panel result" aria-labelledby="spectrum-title">
+      <div class="section-head">
+        <h2 id="spectrum-title">Спектр</h2>
+        <label>Условное направление<select id="noise-direction"><option value="">Без матрицы</option></select></label>
+        <div class="legend"><span>Расчётная огибающая</span><span>Синтетическая выборка</span></div>
+      </div>
+      <canvas id="noise-plot" width="1000" height="300" role="img" aria-label="График частоты и относительного уровня"></canvas>
+      <div class="readout">
+        <label for="noise-probe">Указатель по частоте</label>
+        <input type="range" id="noise-probe" min="0" max="511" value="0">
+        <output id="noise-readout" for="noise-probe"></output>
+      </div>
+      <dl class="stats">
+        <div><dt>Ширина отсчёта</dt><dd id="noise-width">—</dd></div>
+        <div><dt>Максимум огибающей</dt><dd id="noise-peak">—</dd></div>
+        <div><dt>Средний уровень по полосе</dt><dd id="noise-mean">—</dd></div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
