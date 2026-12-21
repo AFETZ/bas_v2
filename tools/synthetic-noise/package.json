@@ -1,0 +1,8 @@
+{
+  "name": "synthetic-noise-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node noise_model.test.cjs" }
+}

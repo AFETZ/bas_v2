@@ -1,0 +1,12 @@
+{
+  "format": "pc4-synthetic-spectrum-v1",
+  "maxHz": 6000,
+  "bins": 512,
+  "floorDb": null,
+  "averages": 8,
+  "seed": 42,
+  "bands": [
+    { "fromHz": 800, "toHz": 2000, "levelDb": -30, "shape": "flat" },
+    { "fromHz": 1500, "toHz": 2400, "levelDb": -30, "shape": "flat" }
+  ]
+}
